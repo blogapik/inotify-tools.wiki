@@ -213,13 +213,22 @@ Ulrich Holeschak for the idea and initial implementation).</li>
         <h3>inotifywait</h3>
         <p>This command simply blocks for inotify events, making it appropriate for use in shell scripts.  It can watch any set of files and directories, and can recursively watch entire directory trees.</p>
 
-        <h4>inotifywait example 1</h4>
-<pre><code>#!/bin/sh
-# A slightly complex but actually useful example
-inotifywait -mrq --timefmt '%d/%m/%y %H:%M' --format '%T %f' \
- -e close_write /home/billy | while read date time file; do
-    rsync /home/billy/${file} rsync://billy@example.com/backup/${file} &amp;&amp; \
-    echo "At ${time} on ${date}, file ${file} was backed up via rsync"
+        <h4>inotifywait example 1 (thanks to Nick Lothian)</h4>
+<pre><code>
+#!/bin/sh
+
+# get the current path
+CURPATH=`pwd`
+
+inotifywait -mr --timefmt '%d/%m/%y %H:%M' --format '%T %w %f' \
+-e close_write /tmp/test | while read date time dir file; do
+
+       FILECHANGE=${dir}${file}
+       # convert absolute path to relative
+       FILECHANGEREL=`echo "$FILECHANGE" | sed 's_'$CURPATH'/__'`
+
+       rsync --progress --relative -vrae 'ssh -p 22'  $FILECHANGEREL usernam@example.com:/backup/root/dir && \
+       echo "At ${time} on ${date}, file $FILECHANGE was backed up via rsync"
 done
 </code></pre>
 
