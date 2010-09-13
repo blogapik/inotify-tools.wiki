@@ -29,9 +29,9 @@ body
         <h1>inotify-tools</h1>
         <p>inotify-tools is a C library and a set of command-line programs for Linux providing a simple interface to <a href="http://en.wikipedia.org/wiki/Inotify">inotify</a>.  These programs can be used to monitor and act upon filesystem events.  A more detailed description of the programs is <a href="#info">further down the page.</a>  The programs are written in C and have no dependencies other than a Linux kernel supporting inotify.</p>
 
-        <p>inotify-tools 3.13 is the latest version, released on the 1st of January 2008.</p>
+        <p>inotify-tools 3.14 is the latest version, released on the 7th of March 2010.</p>
 
-        <p><b>Quick links:</b> <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">mailing list</a>, <a href="https://sourceforge.net/project/showfiles.php?group_id=171752">download</a>, <a href="http://sourceforge.net/projects/inotify-tools">Sourceforge project page</a> (deprecated), <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>, <a href="mailto:rohan@mcgovern.id.au">e-mail author</a>, <a href="mailto:radu.voicilas@gmail.com">e-mail maintainer</a>, <a href="api">libinotifytools API docs</a>.</p>
+        <p><b>Quick links:</b> <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">mailing list</a>, <a href="http://github.com/downloads/rvoicilas/inotify-tools/inotify-tools-3.14.tar.gz">download</a>, <a href="http://sourceforge.net/projects/inotify-tools">Sourceforge project page</a> (deprecated), <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>, <a href="mailto:rohan@mcgovern.id.au">e-mail author</a>, <a href="mailto:radu.voicilas@gmail.com">e-mail maintainer</a><!--, <a href="api">libinotifytools API docs</a>-->.</p>
 
         <ol>
           <li><a href="#getting">Getting inotify-tools</a></li>
@@ -41,7 +41,7 @@ body
         </ol>
 
         <h2><a name="getting">Getting inotify-tools</a></h2>
-        <p>You can <a href="https://sourceforge.net/project/showfiles.php?group_id=171752">download inotify-tools</a> and compile and install it the usual way.</p>
+        <p>You can <a href="http://github.com/downloads/rvoicilas/inotify-tools/inotify-tools-3.14.tar.gz">download inotify-tools</a> and compile and install it the usual way.</p>
 
         <p>Thanks to the hard work of a few people, some lucky users can also obtain inotify-tools through their distribution's package manager.  If your distribution is listed here but does not have the most up-to-date version, you can try pestering the listed package maintainer.  If your distribution is <i>not</i> listed here but it <i>does</i> provide inotify-tools, <a href="mailto:radu.voicilas@gmail.com">let me know</a>!</p>
 
@@ -76,12 +76,14 @@ body
         <p><a href="mailto:">Sergej Pupykin</a> is the Arch Linux package maintainer.</p>
 
         <h3>Everyone Else</h3>
-        <p>Download inotify-tools source from github by running <p><code>git clone http://github.com/rvoicilas/inotify-tools.git</code></p> then compile and install:</p>
+        <p>Download inotify-tools source from <a href="http://github.com/downloads/rvoicilas/inotify-tools/inotify-tools-3.14.tar.gz">Github project page</a> then compile and install:</p>
         <p><code>./configure --prefix=/usr && make && su -c 'make install'</code></p>
 
         <h2><a name="news">News</a></h2>
 
-        <p>Be notified of new releases by <a href="http://sourceforge.net/export/rss2_projfiles.php?group_id=171752">this RSS feed</a>, or by <a href="http://freshmeat.net/subscribe/58757/">subscribing on Freshmeat</a>.</p>
+	<p><b>7 March 2010:</b> inotify-tools 3.14 released. Most of the changes are patches from our users or package maintainers. Thank you!</p>
+
+        <p><b>23 November 2009:</b> inotify-tools moved to <a href="http://github.com/rvoicilas/inotify-tools">github</a></p>
 
         <p><b>1 January 2008:</b> inotify-tools 3.13 released.  Changes:</p>
         <ul>
@@ -208,7 +210,7 @@ Ulrich Holeschak for the idea and initial implementation).</li>
         <h3>libinotifytools</h3>
         <p>This library provides a thin layer on top of the basic inotify interface. The primary use is to easily set up watches on files, potentially many files at once, and read events without having to deal with low-level I/O. There are also several utility functions for inotify-related string formatting.</p>
 
-        <p>Extensive documentation and some examples can be found <a href="api/inotifytools_8h.html">here</a>.</p>
+        <!--<p>Extensive documentation and some examples can be found <a href="api/inotifytools_8h.html">here</a>.</p> -->
 
         <h3>inotifywait</h3>
         <p>This command simply blocks for inotify events, making it appropriate for use in shell scripts.  It can watch any set of files and directories, and can recursively watch entire directory trees.</p>
@@ -240,9 +242,9 @@ done
 <pre><code>#!/bin/sh
 
 EVENT=$(inotifywait --format '%e' ~/file1)
-[ $? != 0 ] &amp;&amp; exit
-[ "$EVENT" = "MODIFY" ] &amp;&amp; echo 'file modified!'
-[ "$EVENT" = "DELETE_SELF" ] &amp;&amp; echo 'file deleted!'
+[ $? != 0 ] && exit
+[ "$EVENT" = "MODIFY" ] && echo 'file modified!'
+[ "$EVENT" = "DELETE_SELF" ] && echo 'file deleted!'
 # etc...
 </code></pre>
 
