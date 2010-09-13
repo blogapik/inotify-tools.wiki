@@ -31,7 +31,7 @@ body
 
         <p>inotify-tools 3.13 is the latest version, released on the 1st of January 2008.</p>
 
-        <p><b>Quick links:</b> <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">mailing list</a>, <a href="https://sourceforge.net/project/showfiles.php?group_id=171752">download</a>, <a href="http://sourceforge.net/projects/inotify-tools">Sourceforge project page</a>(deprecated), <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>, <a href="mailto:rohan@mcgovern.id.au">e-mail author</a>, <a href="mailto:radu.voicilas@gmail.com">e-mail maintainer</a>, <a href="api">libinotifytools API docs</a>.</p>
+        <p><b>Quick links:</b> <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">mailing list</a>, <a href="https://sourceforge.net/project/showfiles.php?group_id=171752">download</a>, <a href="http://sourceforge.net/projects/inotify-tools">Sourceforge project page</a> (deprecated), <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>, <a href="mailto:rohan@mcgovern.id.au">e-mail author</a>, <a href="mailto:radu.voicilas@gmail.com">e-mail maintainer</a>, <a href="api">libinotifytools API docs</a>.</p>
 
         <ol>
           <li><a href="#getting">Getting inotify-tools</a></li>
