@@ -76,8 +76,8 @@ body
         <p><a href="mailto:">Sergej Pupykin</a> is the Arch Linux package maintainer.</p>
 
         <h3>Everyone Else</h3>
-        <p><a href="https://sourceforge.net/project/showfiles.php?group_id=171752">Download inotify-tools source</a>, then compile and install:</p>
-        <p><code>./configure --prefix=/usr &amp;&amp; make &amp;&amp; su -c 'make install'</code></p>
+        <p>Download inotify-tools source from <a href = "http://github.com">github</a> by running <p><code>git clone http://github.com/rvoicilas/inotify-tools.git</code></p> then compile and install:</p>
+        <p><code>./configure --prefix=/usr && make && su -c 'make install'</code></p>
 
         <h2><a name="news">News</a></h2>
 
