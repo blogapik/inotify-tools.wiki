@@ -31,7 +31,7 @@ body
 
         <p>inotify-tools 3.14 is the latest version, released on the 7th of March 2010.</p>
 
-        <p><b>Quick links:</b> <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">mailing list</a>, <a href="http://github.com/downloads/rvoicilas/inotify-tools/inotify-tools-3.14.tar.gz">download</a>, <a href="http://sourceforge.net/projects/inotify-tools">Sourceforge project page</a> (deprecated), <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>, <a href="mailto:rohan@mcgovern.id.au">e-mail author</a>, <a href="mailto:radu.voicilas@gmail.com">e-mail maintainer</a><!--, <a href="api">libinotifytools API docs</a>-->.</p>
+        <p><b>Quick links:</b> <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">mailing list</a>, <a href="http://github.com/downloads/rvoicilas/inotify-tools/inotify-tools-3.14.tar.gz">download</a>, <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>, <a href="mailto:rohan@mcgovern.id.au">e-mail author</a>, <a href="mailto:radu.voicilas@gmail.com">e-mail maintainer</a><!--, <a href="api">libinotifytools API docs</a>-->.</p>
 
         <ol>
           <li><a href="#getting">Getting inotify-tools</a></li>
@@ -208,7 +208,7 @@ Ulrich Holeschak for the idea and initial implementation).</li>
 
         <p>If you have a question which others could benefit from the answer to, or if you want to make suggestions about future development of inotify-tools, send mail to the <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">mailing list</a>.  General queries about development with inotify are also welcome here.</p>
 
-        <p>You may also want to see the <a href="http://sourceforge.net/projects/inotify-tools">Sourceforge Project Page</a> (deprecated) or the <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>.</p>
+        <p>You may also want to see the <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>.</p>
 
         <p>inotify-tools consists of:</p>
 
