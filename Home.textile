@@ -52,6 +52,14 @@
         <p><code>cast inotify-tools</code></p>
         </p>Package maintained by the Source Mage team.</p>
 
+        <h3>ROSA Linux</h3>
+        <p>inotify-tools can be installed from the Contrib repository by running:</p>
+        <p><code>urpmi inotify-tools</p>
+        <p><a href="mailto:denis.silakov@rosalab.ru">Denis Silakov</a> is the ROSA Linux package maintainer.</p>
+
+        <h3>Slackware</h3>
+        <p>comes with inotify-tools by default</p> 
+
         <h3>Everyone Else</h3>
         <p>Download inotify-tools source from <a href="http://github.com/downloads/rvoicilas/inotify-tools/inotify-tools-3.14.tar.gz">Github project page</a> then compile and install:</p>
         <p><code>./configure --prefix=/usr && make && su -c 'make install'</code></p>
