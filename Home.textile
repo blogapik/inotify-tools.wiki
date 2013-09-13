@@ -35,7 +35,7 @@
         <h3>ALT Linux</h3>
         <p>inotify-tools is available in the <a href="http://altlinux.com/index.php?module=sisyphus">Sisyphus</a> repository.  With ALT Linux Sisyphus you can install by the following command:</p>
         <p><code>apt-get install inotify-tools</code></p>
-        <p><a href="mailto:igor.zubkov@gmail.com">Igor Zubkov</a> is the ALT Linux Sisyphus package maintainer.</p>
+        <p><a href="mailto:igor.zubkov@gmail.com">Igor Zubkov</a> (<a href="https://github.com/biow0lf">@biow0lf</a>) is the ALT Linux Sisyphus package maintainer.</p>
 
         <h3>Frugalware Linux</h3>
         <p>inotify-tools is available in Frugalware Linux.  It can be installed with the following command:</p>
