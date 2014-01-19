@@ -23,9 +23,9 @@
         <p><a href="mailto:adel.gadllah@gmail.com">Adel Gadllah</a> is the Fedora package maintainer.</p>
 
         <h3>Gentoo</h3>
-        <p>inotify-tools is available in Gentoo's official portage tree.  It may be masked, in which case read the "MASKED PACKAGES" section of the man page for emerge, then unmask it.  Then you can simply:</p>
-        <p><code>emerge inotify-tools</code></p>
-        <p><a href="mailto:wschlich@gentoo.org">Wolfram Schlich</a> is the Gentoo package maintainer.</p>
+        <p>inotify-tools is available in Gentoo's official portage tree. You can simply run:</p>
+        <p><code>emerge inotify-tools</code></p> to install it
+        <p><a href="mailto:polynomial-c@gentoo.org">Lars Wendler</a> is the Gentoo package maintainer.</p>
 
         <h3>Debian/Ubuntu</h3>
         <p>inotify-tools is available in Debian's official repositories.  You can install it by:</p>
