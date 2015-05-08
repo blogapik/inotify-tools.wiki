@@ -1,0 +1,289 @@
+<h1>inotify-tools</h1>
+        <p>inotify-tools is a C library and a set of command-line programs for Linux providing a simple interface to <a href="http://en.wikipedia.org/wiki/Inotify">inotify</a>.  These programs can be used to monitor and act upon filesystem events.  A more detailed description of the programs is <a href="#info">further down the page.</a>  The programs are written in C and have no dependencies other than a Linux kernel supporting inotify.</p>
+
+        <p>inotify-tools 3.14 is the latest version, released on the 7th of March 2010.</p>
+
+        <p><b>Quick links:</b> <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">mailing list</a>, <a href="http://github.com/downloads/rvoicilas/inotify-tools/inotify-tools-3.14.tar.gz">download</a>, <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>, <a href="mailto:rohan@mcgovern.id.au">e-mail author</a>, <a href="mailto:radu.voicilas@gmail.com">e-mail maintainer</a><!--, <a href="api">libinotifytools API docs</a>-->.</p>
+
+        <ol>
+          <li><a href="#getting">Getting inotify-tools</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#info">Info</a></li>
+          <li><a href="#related">Related Software</a></li>
+        </ol>
+
+        <h2><a name="getting">Getting inotify-tools</a></h2>
+        <p>You can <a href="http://github.com/downloads/rvoicilas/inotify-tools/inotify-tools-3.14.tar.gz">download inotify-tools</a> and compile and install it the usual way.</p>
+
+        <p>Thanks to the hard work of a few people, some lucky users can also obtain inotify-tools through their distribution's package manager.  If your distribution is listed here but does not have the most up-to-date version, you can try pestering the listed package maintainer.  If your distribution is <i>not</i> listed here but it <i>does</i> provide inotify-tools, <a href="mailto:radu.voicilas@gmail.com">let me know</a>!</p>
+
+        <h3>Fedora</h3>
+        <p>inotify-tools is available through the Fedora Extras repository.  Just do:</p>
+        <p><code>yum install inotify-tools</code></p>
+        <p><a href="mailto:adel.gadllah@gmail.com">Adel Gadllah</a> is the Fedora package maintainer.</p>
+
+        <h3>Gentoo</h3>
+        <p>inotify-tools is available in Gentoo's official portage tree. You can simply run:</p>
+        <p><code>emerge inotify-tools</code></p> to install it
+        <p><a href="mailto:polynomial-c@gentoo.org">Lars Wendler</a> is the Gentoo package maintainer.</p>
+
+        <h3>Debian/Ubuntu</h3>
+        <p>inotify-tools is available in Debian's official repositories.  You can install it by:</p>
+        <p><code>apt-get install inotify-tools</code></p>
+        <p><a href="mailto:ryanryan52@gmail.com">Ryan Niebur</a> is the Debian package maintainer.</p>
+
+        <h3>ALT Linux</h3>
+        <p>inotify-tools is available in the <a href="http://altlinux.com/index.php?module=sisyphus">Sisyphus</a> repository.  With ALT Linux Sisyphus you can install by the following command:</p>
+        <p><code>apt-get install inotify-tools</code></p>
+        <p><a href="mailto:igor.zubkov@gmail.com">Igor Zubkov</a> (<a href="https://github.com/biow0lf">@biow0lf</a>) is the ALT Linux Sisyphus package maintainer.</p>
+
+        <h3>Frugalware Linux</h3>
+        <p>inotify-tools is available in Frugalware Linux.  It can be installed with the following command:</p>
+        <p><code>pacman-g2 -S inotify-tools</code></p>
+        <p><a href="mailto:priyankmg@gmail.com">Priyank Gosalia</a> is the Frugalware Linux package maintainer.</p>
+
+        <h3>Arch Linux</h3>
+        <p>inotify-tools is available in Arch Linux. It can be installed with the following command:</p>
+        <p><code>pacman -S inotify-tools</code></p>
+        <p><a href="mailto:">Sergej Pupykin</a> is the Arch Linux package maintainer.</p>
+
+        <h3>Source Mage GNU/Linux</h3>
+        <p>inotify-tools can be installed with the following command:</p>
+        <p><code>cast inotify-tools</code></p>
+        </p>Package maintained by the Source Mage team.</p>
+
+        <h3>ROSA Linux</h3>
+        <p>inotify-tools can be installed from the Contrib repository by running:</p>
+        <p><code>urpmi inotify-tools</p>
+        <p><a href="mailto:denis.silakov@rosalab.ru">Denis Silakov</a> is the ROSA Linux package maintainer.</p>
+
+        <h3>Slackware</h3>
+        <p>comes with inotify-tools by default</p> 
+
+        <h3>Everyone Else</h3>
+        <p>Download inotify-tools source from <a href="http://github.com/downloads/rvoicilas/inotify-tools/inotify-tools-3.14.tar.gz">Github project page</a> then compile and install:</p>
+        <p><code>./configure --prefix=/usr && make && su -c 'make install'</code></p>
+
+        <h2><a name="news">News</a></h2>
+
+	<p><b>7 March 2010:</b> inotify-tools 3.14 released. Most of the changes are patches from our users or package maintainers. Thank you!</p>
+
+        <p><b>23 November 2009:</b> inotify-tools moved to <a href="http://github.com/rvoicilas/inotify-tools">github</a></p>
+
+        <p><b>1 January 2008:</b> inotify-tools 3.13 released.  Changes:</p>
+        <ul>
+          <li>Fix: `--timefmt' option to inotifywait doesn't work (broken in 3.12)</li>
+        </ul>
+
+        <p><b>24 November 2007:</b> inotify-tools 3.12 released.  Changes:</p>
+        <ul>
+          <li>Fix: inability to free memory allocated by inotifytools, and bogus memory
+leak check (causing `make check' to fail on some systems).</li>
+          <li>Fix: spurious warning when the `--format' option is given to inotifywait.</li>
+          <li>Fix: inotifywait fails to watch newly created directories when
+recursively watching a symlink to a directory.</li>
+        </ul>
+
+        <p><b>18 September 2007:</b> inotify-tools 3.11 released.  Changes:</p>
+        <ul>
+          <li>Fixes a buffer overflow in the inotifytools_snprintf function.</li>
+        </ul>
+
+        <p><b>5 May 2007:</b> inotify-tools 3.10 released.  Changes:</p>
+        <ul>
+          <li>Fix performance issues introduced in version 3.9.</li>
+        </ul>
+
+        <p><b>29 April 2007:</b> inotify-tools 3.9 released.  Changes:</p>
+        <ul>
+          <li>Fix some bugs (including a crash and a memory leak) when watching an extremely large amount of files.</li>
+        </ul>
+
+        <p><b>18 February 2007:</b> inotify-tools 3.8 released.  Changes:</p>
+        <ul>
+          <li>Remove some messages which were too verbose.</li>
+        </ul>
+
+        <p><b>4 February 2007:</b> inotify-tools 3.7 released.  Changes:</p>
+        <ul>
+          <li>Add `--exclude' and `--excludei' options to inotifywait and inotifywatch and supporting function in libinotifytools. These allow events to be excluded if they match a given regular expression.</li>
+          <li>Probably fix some compile warnings to do with 64 bit pointers.</li>
+          <li>Add `extern "C"' to headers when using C++.</li>
+        </ul>
+
+        <p><b>17 December 2006:</b> inotify-tools 3.6 released.  Changes:</p>
+        <ul>
+          <li>Make inotifywait and inotifywatch correctly handle moving files into or out of watched directories.</li>
+          <li>Add a few functions to libinotifytools to facilitate the above.</li>
+        </ul>
+
+        <p><b>4 December 2006:</b> inotify-tools 3.5 released.  Changes:</p>
+        <ul>
+          <li>Compilation fixed with versions of gcc earlier than 4.</li>
+        </ul>
+
+        <p><b>3 December 2006:</b> inotify-tools 3.4 released.  Changes:</p>
+        <ul>
+          <li>Files can now be selectively excluded when watching directories recursively (thanks
+Ulrich Holeschak for the idea and initial implementation).</li>
+          <li>The list of files to watch or exclude can now be read in from a file (thanks Erik Nilsson for the idea).</li>
+        </ul>
+
+        <p><b>31 October 2006:</b> inotify-tools 3.3 released.  Changes:</p>
+        <ul>
+          <li>Fixed inotify-tools on systems where the sys/inotify.h header is present but not implemented in glibc.</li>
+          <li>Added some automated tests to libinotifytools and fixed a few minor bugs uncovered by these tests.</li>
+        </ul>
+
+        <p><b>29 October 2006:</b> inotify-tools 3.2 released.  Changes:</p>
+        <ul>
+          <li>-e option to inotifywait and inotifywatch fixed (it was broken in 3.0 and 3.1).</li>
+        </ul>
+
+        <p><b>28 October 2006:</b> inotify-tools 3.1 released.  Changes:</p>
+        <ul>
+          <li>Compilation fixed for glibc 2.3 and older (it was broken in 3.0).</li>
+        </ul>
+
+        <p><b>27 October 2006:</b> inotify-tools 3.0 released.  Changes:</p>
+        <ul>
+          <li>Added --timefmt option to inotifywait, allowing timestamps in output.</li>
+          <li>Now contains libinotifytools, a simple C library for developers who want to use inotify.</li>
+        </ul>
+
+        <p><b>4 October 2006:</b> <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">inotify-tools mailing list</a> created, also intended for general inotify discussion.</p>
+
+        <p><b>3 October 2006:</b> inotify-tools 2.6 released.  Changes:</p>
+        <ul>
+          <li>Fixed an issue which could cause the --format option to give incorrect output when an event occurs which would generate an empty string.  Thanks to Dawid Gajownik for testing the 2.5 release.</li>
+        </ul>
+
+        <p><b>2 October 2006:</b> inotify-tools 2.5 released.  Changes:</p>
+        <ul>
+          <li>Fixed an issue which could cause the --format option to fail when inotifywait is compiled with a hardened compiler (such as Fedora's).  Thanks to Tom Tromey and Dawid Gajownik for pointing this out.</li>
+        </ul>
+
+        <p><b>9 September 2006:</b> inotify-tools 2.4 released.  Changes:</p>
+        <ul>
+          <li>inotifywait now has a really neat customizable printf-like --format option.</li>
+          <li>inotifywait can now output in <a href="http://en.wikipedia.org/wiki/Comma-separated_values">CSV</a> format.  Whoa!</li>
+          <li>Newly created directories are now watched when the -r option is passed to inotifywait.</li>
+          <li>The default output format for inotifywait was improved and made more predictable (and hence easier to parse in scripts).</li>
+          <li>Slight documentation improvements.</li>
+        </ul>
+
+        <p><b>14 August 2006:</b> inotify-tools 2.3 released.  Changes:</p>
+        <ul>
+         <li>A few compilation warnings were fixed.</li>
+         <li>Compilation errors were fixed on a few architectures including ARM (thanks Rob Walker) and MIPS.</li>
+         <li>Some error messages were rewritten to be more informative.</li>
+        </ul>
+
+
+        <p><b>6 July 2006:</b> inotify-tools 2.2 released, and project moved to Sourceforge, yippee!</p>
+
+        <h2><a name="info">Info</a></h2>
+
+        <p>inotify-tools is written by Rohan McGovern (<a href="mailto:rohan@mcgovern.id.au">mail</a>, <a href="http://rohanpm.net/">web</a>).  The current version of inotify-tools is considered stable. As of 6th of June 2009 the project is maintained by Radu Voicilas (<a href="mailto:radu.voicilas@gmail.com">mail</a>).</p>
+
+        <p>If you have a question which others could benefit from the answer to, or if you want to make suggestions about future development of inotify-tools, send mail to the <a href="https://lists.sourceforge.net/lists/listinfo/inotify-tools-general">mailing list</a>.  General queries about development with inotify are also welcome here.</p>
+
+        <p>You may also want to see the <a href="http://wiki.github.com/rvoicilas/inotify-tools/">Github project page</a>.</p>
+
+        <p>inotify-tools consists of:</p>
+
+        <h3>libinotifytools</h3>
+        <p>This library provides a thin layer on top of the basic inotify interface. The primary use is to easily set up watches on files, potentially many files at once, and read events without having to deal with low-level I/O. There are also several utility functions for inotify-related string formatting.</p>
+
+        <!--<p>Extensive documentation and some examples can be found <a href="api/inotifytools_8h.html">here</a>.</p> -->
+
+        <h3>inotifywait</h3>
+        <p>This command simply blocks for inotify events, making it appropriate for use in shell scripts.  It can watch any set of files and directories, and can recursively watch entire directory trees.</p>
+
+        <h4>inotifywait example 1 (thanks to Nick Lothian)</h4>
+<pre><code>
+#!/bin/sh
+
+# get the current path
+CURPATH=`pwd`
+
+inotifywait -mr --timefmt '%d/%m/%y %H:%M' --format '%T %w %f' \
+-e close_write /tmp/test | while read date time dir file; do
+
+       FILECHANGE=${dir}${file}
+       # convert absolute path to relative
+       FILECHANGEREL=`echo "$FILECHANGE" | sed 's_'$CURPATH'/__'`
+
+       rsync --progress --relative -vrae 'ssh -p 22'  $FILECHANGEREL usernam@example.com:/backup/root/dir && \
+       echo "At ${time} on ${date}, file $FILECHANGE was backed up via rsync"
+done
+</code></pre>
+
+<p>This may be the most efficient way to block for changes on files from a shell script.</p>
+
+<p>If you don't specify which event you want to catch, all will be caught, and the event which occurred is output on stdout.</p>
+
+<h4>inotifywait example 2</h4>
+<pre><code>#!/bin/sh
+
+EVENT=$(inotifywait --format '%e' ~/file1)
+[ $? != 0 ] && exit
+[ "$EVENT" = "MODIFY" ] && echo 'file modified!'
+[ "$EVENT" = "DELETE_SELF" ] && echo 'file deleted!'
+# etc...
+</code></pre>
+
+<p>inotifywait will return true if an event you asked for is caught. If an event you didn't ask for is caught, it will return false; this generally occurs if you listen to a file on a particular partition and the partition is subsequently unmounted, or if you listen for a specific event and the file is deleted before that event occurs.</p>
+
+<p>Read the inotifywait man page for more information.<p>
+
+        <h3>inotifywatch</h3>
+        <p>inotifywatch collects filesystem usage statistics and outputs counts of each inotify event.</p>
+
+        <h4>inotifywatch example 1</h4>
+        <p>In this example, I'm recursively watching ~/.beagle for 60 seconds, while beagled is running.</p>
+
+        <pre><code>% inotifywatch -v -e access -e modify -t 60 -r ~/.beagle
+Establishing watches...
+Setting up watch(es) on /home/rohan/.beagle
+OK, /home/rohan/.beagle is now being watched.
+Total of 302 watches.
+Finished establishing watches, now collecting statistics.
+Will listen for events for 60 seconds.
+total  access  modify  filename
+1436   1074    362     /home/rohan/.beagle/Indexes/FileSystemIndex/PrimaryIndex/
+1323   1053    270     /home/rohan/.beagle/Indexes/FileSystemIndex/SecondaryIndex/
+303    116     187     /home/rohan/.beagle/Indexes/KMailIndex/PrimaryIndex/
+261    74      187     /home/rohan/.beagle/TextCache/
+206    0       206     /home/rohan/.beagle/Log/
+42     0       42      /home/rohan/.beagle/Indexes/FileSystemIndex/Locks/
+18     6       12      /home/rohan/.beagle/Indexes/FileSystemIndex/
+12     0       12      /home/rohan/.beagle/Indexes/KMailIndex/Locks/
+3      0       3       /home/rohan/.beagle/TextCache/54/
+3      0       3       /home/rohan/.beagle/TextCache/bc/
+3      0       3       /home/rohan/.beagle/TextCache/20/
+3      0       3       /home/rohan/.beagle/TextCache/62/
+2      2       0       /home/rohan/.beagle/Indexes/KMailIndex/SecondaryIndex/
+</code></pre>
+
+        <p>Read the inotifywatch man page for more information.</p>
+
+        <h2><a name="related">Related Software</a></h2>
+
+        <p>If inotify-tools doesn't quite do what you want, take a look at these programs.</p>
+
+        <p><b><a href="http://pyinotify.sourceforge.net/">pyinotify</a></b> - high-level Python interface to inotify, makes it very easy to write Python based scripts for watching files.</p>
+
+        <p><b><a href="http://sourceforge.net/projects/iwatch">IWatch</a></b> - simple Perl script using inotify to watch files and directories, sending notifications of file changes by e-mail.</p>
+
+        <p><b><a href="http://incron.aiken.cz/">incron</a></b> - inotify cron-like system; run commands when certain filesystem events occur.</p>
+
+        <p><b><a href="http://logsend.sourceforge.net/">logsend</a></b> - daemon for e-mail notification of log file changes.  Its inotify backend uses inotify-tools.</p>
+
+        <p><b><a href="http://mswatch.sourceforge.net/">mswatch</a></b> - keeps Unix mailboxes synchronized using inotify (or dnotify on older kernels).</p>
+
+        <p><b><a href="http://distanz.ch/inotail/">inotail</a></b> - a version of the <i>tail</i> utility which uses inotify to avoid polling for changes.</p>
+
+        <p><b><a href="http://sourceforge.net/projects/notitools/files/">notitools</a></b> - some useful inotify tools.</p>
+
+        <p><b>Something else</b> - <a href="mailto:radu.voicilas@gmail.com">let me know</a> if you know of any other useful inotify related programs.</p>
